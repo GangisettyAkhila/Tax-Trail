@@ -1,0 +1,14 @@
+name: Pull Request validation
+
+on: [pull_request]
+
+
+jobs:
+  tax_trail-contracts-ci:
+    name: Run tax_trail-contracts validation
+    uses: ./.github/workflows/tax_trail-contracts-ci.yaml
+
+  tax_trail-frontend-ci:
+    name: Run tax_trail-frontend validation
+    uses: ./.github/workflows/tax_trail-frontend-ci.yaml
+

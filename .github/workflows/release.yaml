@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - '.vscode/**'
+      - '.idea/**'
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  tax_trail-contracts-validate:
+    name: Run tax_trail-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/tax_trail-contracts-ci.yaml
+
+  tax_trail-contracts-release:
+    name: Run tax_trail-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/tax_trail-contracts-cd.yaml
+    needs: tax_trail-contracts-validate
+
+  tax_trail-frontend-validate:
+    name: Run tax_trail-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/tax_trail-frontend-ci.yaml
+
+  tax_trail-frontend-release:
+    name: Run tax_trail-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/tax_trail-frontend-cd.yaml
+    needs: tax_trail-frontend-validate

@@ -1,0 +1,27 @@
+{
+  "name": "taxtrail-x402-service",
+  "version": "1.0.0",
+  "description": "Dedicated x402 payment service for TaxTrail verification and proof endpoints on Algorand",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "x402",
+    "algorand",
+    "micro-payment",
+    "taxtrail",
+    "express"
+  ],
+  "author": "TaxTrail Team",
+  "license": "MIT",
+  "dependencies": {
+    "algosdk": "^3.0.0",
+    "axios": "^1.6.8",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0"
+  }
+}
